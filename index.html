@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base href="/applay65-descargas/">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="S.O.S. Auto - Tu copiloto de seguridad en todo el continente americano">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="S.O.S. Auto">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>S.O.S. Auto</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body style="background-color: #14532d; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 0;">
+  <div id="debug-msg" style="position:fixed; top:0; left:0; right:0; z-index:9999; background:#14532d; padding: 20px; font-size: 14px; word-break: break-word;">Cargando S.O.S. Auto...</div>
+  <script>
+    function logErr(text) {
+      var el = document.getElementById('debug-msg');
+      if (el) {
+        el.style.display = 'block';
+        el.innerHTML += '<br><span style="color:#fde047;">' + text + '</span>';
+      }
+    }
+    window.onerror = function(msg, url, line) {
+      if (msg) logErr('Error: ' + msg + ' (línea ' + line + ')');
+    };
+    window.addEventListener('unhandledrejection', function(e) {
+      if (e.reason) logErr('Fallo: ' + (e.reason.message || e.reason));
+    });
+    window.addEventListener('flutter-first-frame', function() {
+      setTimeout(function() {
+        var el = document.getElementById('debug-msg');
+        if (el && el.innerHTML.indexOf('Error:') === -1 && el.innerHTML.indexOf('Fallo:') === -1) {
+          el.style.display = 'none';
+        }
+      }, 1500);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
